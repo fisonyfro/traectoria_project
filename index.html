@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Траектория — Кандидаты</title>
+<meta name="description" content="Прототип платформы Траектория: список стажёров и вероятность перехода в штат." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div>
+      <h1 class="brand">Траектория</h1>
+      <nav class="nav">
+        <button class="nav-item"><span class="ic">▦</span>Дашборд</button>
+        <button class="nav-item active"><span class="ic">＋</span>Стажеры</button>
+        <button class="nav-item"><span class="ic">👥</span>Команды</button>
+      </nav>
+    </div>
+    <div class="user">
+      <div class="avatar">👤</div>
+      <div>
+        <div class="user-name">Александр Р.</div>
+        <div class="user-role">Head of recruitment</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <div>
+        <h2>Кандидаты</h2>
+        <p>Список стажеров и вероятность перехода в штат</p>
+      </div>
+      <div class="search">
+        <span class="search-ic">🔍</span>
+        <input id="search" type="text" placeholder="Поиск кандидата..." />
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="filters">
+        <select id="f-score">
+          <option value="0">SCORE</option>
+          <option value="75">SCORE &gt;75%</option>
+          <option value="50">SCORE &gt;50%</option>
+          <option value="30">SCORE &gt;30%</option>
+        </select>
+        <select id="f-role"><option value="">Роль</option></select>
+        <select id="f-section"><option value="">Результаты секции</option></select>
+        <select id="f-status"><option value="">Статус</option></select>
+        <button id="reset" class="reset" aria-label="Сбросить фильтры">✕</button>
+      </div>
+      <p class="note">*score — рассчитанный алгоритмом процент прохождения в штат кандидата после стажировки</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Кандидат</th><th>Роль</th><th>SCORE</th><th>Результаты секции</th><th>Статус</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
