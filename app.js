@@ -36,7 +36,7 @@ fillSelect($("f-role"), ROLES);
 fillSelect($("f-section"), SECTIONS, "Секция ");
 fillSelect($("f-status"), STATUSES);
 
-const state = { search:"", scoreMin:0, role:"", section:"", status:"" };
+const state = { search:"", scoreFilters:[], role:"", section:"", status:"" };
 
 function levelClass(l){ return l==="Высокий"?"high":l==="Средний"?"mid":"low"; }
 
@@ -44,7 +44,7 @@ function render(){
   const tbody = $("tbody");
   const rows = CANDIDATES.filter(c =>
     c.name.toLowerCase().includes(state.search.toLowerCase()) &&
-    c.score >= state.scoreMin &&
+    (!state.scoreFilters.length || state.scoreFilters.some(score => c.score > score)) &&
     (!state.role || c.role===state.role) &&
     (!state.section || c.section===state.section) &&
     (!state.status || c.status===state.status)
@@ -66,16 +66,60 @@ function render(){
     </tr>`).join("");
 }
 
+function updateScoreFilterView() {
+  const toggle = $("score-toggle");
+  const options = document.querySelectorAll(".multi-filter-option");
+
+  options.forEach(option => {
+    const score = +option.dataset.score;
+    const isActive = state.scoreFilters.includes(score);
+    option.classList.toggle("active", isActive);
+    option.setAttribute("aria-selected", isActive ? "true" : "false");
+  });
+
+  toggle.textContent = state.scoreFilters.length
+    ? state.scoreFilters.map(score => `SCORE >${score}%`).join(", ")
+    : "SCORE";
+}
+
+function closeScoreFilter() {
+  $("score-filter").classList.remove("open");
+  $("score-toggle").setAttribute("aria-expanded", "false");
+}
+
+function toggleScoreFilter() {
+  const filter = $("score-filter");
+  const isOpen = filter.classList.toggle("open");
+  $("score-toggle").setAttribute("aria-expanded", isOpen ? "true" : "false");
+}
+
 $("search").addEventListener("input", e => { state.search = e.target.value; render(); });
-$("f-score").addEventListener("change", e => { state.scoreMin = +e.target.value; render(); });
+$("score-toggle").addEventListener("click", toggleScoreFilter);
+document.querySelectorAll(".multi-filter-option").forEach(option => {
+  option.addEventListener("click", () => {
+    const score = +option.dataset.score;
+    state.scoreFilters = state.scoreFilters.includes(score)
+      ? state.scoreFilters.filter(item => item !== score)
+      : [...state.scoreFilters, score].sort((a, b) => a - b);
+    updateScoreFilterView();
+    render();
+  });
+});
+document.addEventListener("click", e => {
+  if (!$("score-filter").contains(e.target)) closeScoreFilter();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeScoreFilter();
+});
 $("f-role").addEventListener("change", e => { state.role = e.target.value; render(); });
 $("f-section").addEventListener("change", e => { state.section = e.target.value; render(); });
 $("f-status").addEventListener("change", e => { state.status = e.target.value; render(); });
 $("reset").addEventListener("click", () => {
-  state.search=""; state.scoreMin=0; state.role=""; state.section=""; state.status="";
+  state.search=""; state.scoreFilters=[]; state.role=""; state.section=""; state.status="";
   $("search").value="";
-  $("f-score").value="0"; $("f-role").value=""; $("f-section").value=""; $("f-status").value="";
+  updateScoreFilterView(); $("f-role").value=""; $("f-section").value=""; $("f-status").value="";
   render();
 });
 
+updateScoreFilterView();
 render();

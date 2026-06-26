@@ -41,12 +41,14 @@
 
     <section class="card">
       <div class="filters">
-        <select id="f-score">
-          <option value="0">SCORE</option>
-          <option value="75">SCORE &gt;75%</option>
-          <option value="50">SCORE &gt;50%</option>
-          <option value="30">SCORE &gt;30%</option>
-        </select>
+        <div class="multi-filter" id="score-filter">
+          <button class="multi-filter-btn" id="score-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">SCORE</button>
+          <div class="multi-filter-menu" id="score-menu" role="listbox" aria-label="Фильтр SCORE">
+            <button class="multi-filter-option" type="button" data-score="30">SCORE &gt;30%</button>
+            <button class="multi-filter-option" type="button" data-score="50">SCORE &gt;50%</button>
+            <button class="multi-filter-option" type="button" data-score="75">SCORE &gt;75%</button>
+          </div>
+        </div>
         <select id="f-role"><option value="">Роль</option></select>
         <select id="f-section"><option value="">Результаты секции</option></select>
         <select id="f-status"><option value="">Статус</option></select>
